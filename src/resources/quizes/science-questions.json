@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "type": "single",
+      "question": "What is the chemical symbol for gold?",
+      "options": {
+        "a": "Go",
+        "b": "Gd",
+        "c": "Au",
+        "d": "Ag"
+      },
+      "correctAnswer": ["c"]
+    },
+    {
+      "id": 2,
+      "type": "single",
+      "question": "Which planet is the largest in our solar system?",
+      "options": {
+        "a": "Saturn",
+        "b": "Jupiter",
+        "c": "Neptune",
+        "d": "Uranus"
+      },
+      "correctAnswer": ["b"]
+    },
+    {
+      "id": 3,
+      "type": "multiple",
+      "question": "Which of the following are noble gases? (Select all that apply)",
+      "options": {
+        "a": "Oxygen",
+        "b": "Helium",
+        "c": "Neon",
+        "d": "Nitrogen"
+      },
+      "correctAnswer": ["b", "c"]
+    },
+    {
+      "id": 4,
+      "type": "single",
+      "question": "What is the powerhouse of the cell?",
+      "options": {
+        "a": "Nucleus",
+        "b": "Mitochondria",
+        "c": "Ribosome",
+        "d": "Chloroplast"
+      },
+      "correctAnswer": ["b"]
+    },
+    {
+      "id": 5,
+      "type": "single",
+      "question": "How many bones are in the adult human body?",
+      "options": {
+        "a": "186",
+        "b": "206",
+        "c": "226",
+        "d": "256"
+      },
+      "correctAnswer": ["b"]
+    },
+    {
+      "id": 6,
+      "type": "multiple",
+      "question": "Which of the following are states of matter? (Select all that apply)",
+      "options": {
+        "a": "Solid",
+        "b": "Plasma",
+        "c": "Liquid",
+        "d": "Energy"
+      },
+      "correctAnswer": ["a", "b", "c"]
+    },
+    {
+      "id": 7,
+      "type": "single",
+      "question": "What is the speed of light in vacuum?",
+      "options": {
+        "a": "300,000 km/s",
+        "b": "150,000 km/s",
+        "c": "450,000 km/s",
+        "d": "250,000 km/s"
+      },
+      "correctAnswer": ["a"]
+    },
+    {
+      "id": 8,
+      "type": "single",
+      "question": "Which gas do plants primarily use for photosynthesis?",
+      "options": {
+        "a": "Oxygen",
+        "b": "Nitrogen",
+        "c": "Carbon Dioxide",
+        "d": "Hydrogen"
+      },
+      "correctAnswer": ["c"]
+    }
+  ]
+}

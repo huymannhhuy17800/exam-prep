@@ -1,0 +1,124 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "type": "single",
+      "question": "What is the capital of France?",
+      "options": {
+        "a": "London",
+        "b": "Paris",
+        "c": "Berlin",
+        "d": "Madrid"
+      },
+      "correctAnswer": ["b"]
+    },
+    {
+      "id": 2,
+      "type": "single",
+      "question": "Which planet is known as the Red Planet?",
+      "options": {
+        "a": "Venus",
+        "b": "Mars",
+        "c": "Jupiter",
+        "d": "Saturn"
+      },
+      "correctAnswer": ["b"]
+    },
+    {
+      "id": 3,
+      "type": "multiple",
+      "question": "Which of the following are programming languages? (Select all that apply)",
+      "options": {
+        "a": "Python",
+        "b": "HTML",
+        "c": "JavaScript",
+        "d": "CSS"
+      },
+      "correctAnswer": ["a", "c"]
+    },
+    {
+      "id": 4,
+      "type": "single",
+      "question": "What is 15 + 27?",
+      "options": {
+        "a": "42",
+        "b": "40",
+        "c": "45",
+        "d": "48"
+      },
+      "correctAnswer": ["a"]
+    },
+    {
+      "id": 5,
+      "type": "multiple",
+      "question": "Which of these are cloud service providers? (Select all that apply)",
+      "options": {
+        "a": "Amazon Web Services (AWS)",
+        "b": "Microsoft Azure",
+        "c": "Google Cloud Platform",
+        "d": "Docker Hub"
+      },
+      "correctAnswer": ["a", "b", "c"]
+    },
+    {
+      "id": 6,
+      "type": "single",
+      "question": "Who wrote the novel 'Pride and Prejudice'?",
+      "options": {
+        "a": "Jane Austen",
+        "b": "Charlotte Brontë",
+        "c": "Emily Dickinson",
+        "d": "Mary Shelley"
+      },
+      "correctAnswer": ["a"]
+    },
+    {
+      "id": 7,
+      "type": "multiple",
+      "question": "Which of the following are frontend frameworks? (Select all that apply)",
+      "options": {
+        "a": "React",
+        "b": "Vue.js",
+        "c": "Express.js",
+        "d": "Angular"
+      },
+      "correctAnswer": ["a", "b", "d"]
+    },
+    {
+      "id": 8,
+      "type": "single",
+      "question": "What is the smallest prime number?",
+      "options": {
+        "a": "0",
+        "b": "1",
+        "c": "2",
+        "d": "3"
+      },
+      "correctAnswer": ["c"]
+    },
+    {
+      "id": 9,
+      "type": "multiple",
+      "question": "Which of these are React hooks? (Select all that apply)",
+      "options": {
+        "a": "useState",
+        "b": "useEffect",
+        "c": "useRouter",
+        "d": "useContext"
+      },
+      "correctAnswer": ["a", "b", "d"]
+    },
+    {
+      "id": 10,
+      "type": "single",
+      "question": "In what year did World War II end?",
+      "options": {
+        "a": "1943",
+        "b": "1944",
+        "c": "1945",
+        "d": "1946"
+      },
+      "correctAnswer": ["c"]
+    }
+  ]
+}
