@@ -6,8 +6,7 @@ const CreateQuizBoard = () => {
             <div className="max-w-6xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-12">
-                    <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Exam Learning Platform</h1>
-                    <p className="text-xl text-gray-600">Select what you want to do</p>
+                    <h1 className="text-xl md:text-3xl font-bold text-gray-800 mb-4">Create Your Own Exam</h1>
                 </div>
             </div>
         </div>

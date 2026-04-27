@@ -163,7 +163,7 @@ const QuizBoard: React.FC<QuizBoardProps> = ({ questions, timer = 0, onBack }) =
     const optionTrueFalse = ['a', 'b'] as const
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 md:p-8">
+        <div className="min-h-screen bg-linear-to-br from-blue-50 to-indigo-100 p-4 md:p-8">
             <div className="max-w-3xl mx-auto">
                 {/* Header */}
                 <div className="mb-8">

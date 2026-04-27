@@ -64,4 +64,12 @@ const Result: React.FC<ResultProps> = ({ score, questions, onRestart }) => {
     )
 }
 
+const Button = ({ color, onClick, children }: { color?: string; onClick?: () => void; children: React.ReactNode }) => {
+    return (
+        <button onClick={onClick} className='w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200 transform hover:scale-105 cursor-pointer'>
+            {children}
+        </button>
+    )
+}
+
 export default Result

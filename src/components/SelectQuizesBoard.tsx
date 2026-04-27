@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import type { Question } from '../interface/interfaces'
 import QuizBoard from './QuizBoard'
 import { quizzes } from '../resources/list-quizes'
+import Breadcrumbs from './BreadCrumbs'
 
 const SelectQuizesBoard = () => {
     const [selectedQuiz, setSelectedQuiz] = useState<Question[] | null>(null)
@@ -20,9 +21,10 @@ const SelectQuizesBoard = () => {
         <div className="min-h-screen bg-linear-to-br from-purple-50 to-blue-100 p-4 md:p-8">
             <div className="max-w-6xl mx-auto">
                 {/* Header */}
-                <div className="text-center mb-12">
+                <div className="text-center mb-8">
                     <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Quiz Practice</h1>
                     <p className="text-xl text-gray-600">Select a quiz to get started</p>
+                    <Breadcrumbs />
                 </div>
 
                 {/* Quiz Cards */}
@@ -60,6 +62,7 @@ const QuizCard = ({ quiz, onSelect }: { quiz: any; onSelect: () => void }) => {
                 <div className="text-white">
                     <h2 className="text-3xl font-bold mb-3">{quiz.name}</h2>
                     <p className="text-lg mb-6 opacity-90">{quiz.description}</p>
+
                     <div className="flex items-center justify-between">
                         <div>
                             <span className="text-sm font-semibold bg-white bg-opacity-20 px-4 py-2 rounded-full mr-2 text-black">
