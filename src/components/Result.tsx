@@ -1,5 +1,6 @@
 import React from 'react'
 import type { ResultProps } from '../interface/interfaces'
+import { Link } from 'react-router'
 
 
 const Result: React.FC<ResultProps> = ({ score, questions, onRestart }) => {
@@ -7,18 +8,17 @@ const Result: React.FC<ResultProps> = ({ score, questions, onRestart }) => {
     const isPassed = percentage >= 60
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 md:p-8 flex items-center justify-center">
-            <div className="bg-white rounded-2xl shadow-2xl p-8 md:p-12 max-w-2xl w-full">
+        <div className="min-h-screen bg-linear-to-br from-blue-50 to-indigo-100 p-4 md:p-4 flex items-center justify-center">
+            <div className="bg-white rounded-2xl shadow-2xl p-4 md:p-12 max-w-2xl w-full">
                 <div className="text-center">
-                    <div className={`w-24 h-24 mx-auto mb-6 rounded-full flex items-center justify-center ${isPassed ? 'bg-green-100' : 'bg-red-100'
-                        }`}>
+                    <div className="w-24 h-24 mx-auto mb-6 rounded-full flex items-center justify-center">
                         <span className={`text-5xl font-bold ${isPassed ? 'text-green-600' : 'text-red-600'}`}>
                             {percentage}%
                         </span>
                     </div>
 
                     <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-800">
-                        {isPassed ? '🎉 Great Job!' : '📚 Keep Practicing!'}
+                        {isPassed ? '🎉 You Did It! Great Job!' : '📚 Keep Practicing!'}
                     </h2>
 
                     <div className="mb-8">
@@ -46,16 +46,21 @@ const Result: React.FC<ResultProps> = ({ score, questions, onRestart }) => {
                             Incorrect: <span className="font-bold text-red-600">{questions.length - score}</span>
                         </p>
                     </div>
+                    <div className="flex flex-col gap-2">
+                        <button
+                            onClick={onRestart}
+                            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200 transform hover:scale-105 cursor-pointer"
+                        >
+                            Restart Quiz
+                        </button>
+                        <button className='w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200 transform hover:scale-105 cursor-pointer'>
+                            <Link to={'/'}>Home</Link>
+                        </button>
+                    </div>
 
-                    <button
-                        onClick={onRestart}
-                        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200 transform hover:scale-105 cursor-pointer"
-                    >
-                        Restart Quiz
-                    </button>
                 </div>
             </div>
-        </div>
+        </div >
     )
 }
 

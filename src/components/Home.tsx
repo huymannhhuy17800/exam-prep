@@ -1,8 +1,9 @@
+import { Link } from 'react-router'
 import { features } from '../resources/features'
 
 const Home = () => {
     return (
-        <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-100 p-4 md:p-8">
+        <div className="min-h-screen bg-linear-to-br from-purple-50 to-blue-100 p-4 md:p-8">
             <div className="max-w-6xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-12">
@@ -28,17 +29,16 @@ const Home = () => {
 
 const FeatureCard = ({ feature }: { feature: any }) => {
     return (
-        <div className={`bg-linear-to-br ${feature.color} rounded-2xl shadow-lg p-8 h-full transform transition-all duration-300 hover:shadow-2xl hover:scale-105 cursor-pointer`}>
-            <div className="text-white">
-                <h2 className="text-3xl font-bold mb-3">{feature.name}</h2>
-                <p className="text-lg mb-6 opacity-90">{feature.description}</p>
-                <div className="flex items-center justify-between">
-                    <span className="text-2xl group-hover:translate-x-2 transition-transform duration-300">
-                        →
-                    </span>
+        <Link to={feature.path}>
+            <div className={`bg-linear-to-br ${feature.color} rounded-2xl shadow-lg p-8 h-full transform transition-all duration-300 hover:shadow-2xl hover:scale-105 cursor-pointer`}>
+                <div className="text-white">
+                    <h2 className="text-3xl font-bold mb-3">{feature.name}</h2>
+                    <p className="text-lg mb-6 opacity-90">{feature.description}</p>
+                    <div className="flex items-center justify-between">
+                    </div>
                 </div>
             </div>
-        </div>
+        </Link>
     )
 }
 

@@ -19,12 +19,12 @@ const QuizBoard: React.FC<QuizBoardProps> = ({ questions, timer = 0, onBack }) =
 
     // Timer effect
     useEffect(() => {
-        if (timeRemaining <= 0 && timer > 0 && !showResults) {
+        if (timeRemaining <= 0 && timer > 0 && !showResults && !showExitConfirm) {
             handleAutoSubmit()
             return
         }
 
-        if (timer <= 0 || showResults) return
+        if (timer <= 0 || showResults || showExitConfirm) return
 
         const interval = setInterval(() => {
             setTimeRemaining(prev => {
@@ -36,7 +36,7 @@ const QuizBoard: React.FC<QuizBoardProps> = ({ questions, timer = 0, onBack }) =
         }, 1000)
 
         return () => clearInterval(interval)
-    }, [timeRemaining, timer, showResults])
+    }, [timeRemaining, timer, showResults, showExitConfirm])
 
     const handleAutoSubmit = () => {
         let correctCount = 0
@@ -68,10 +68,8 @@ const QuizBoard: React.FC<QuizBoardProps> = ({ questions, timer = 0, onBack }) =
             // For single choice, toggle the answer (click again to deselect)
             if (currentAnswers.includes(optionKey)) {
                 // If already selected, clear it
-                setUserAnswers({
-                    ...userAnswers,
-                    [currentQuestion.id]: []
-                })
+                const { [currentQuestion.id]: _, ...rest } = userAnswers
+                setUserAnswers(rest)
             } else {
                 // Otherwise, select it
                 setUserAnswers({
@@ -82,10 +80,17 @@ const QuizBoard: React.FC<QuizBoardProps> = ({ questions, timer = 0, onBack }) =
         } else {
             // For multiple choice, toggle the answer
             if (currentAnswers.includes(optionKey)) {
-                setUserAnswers({
-                    ...userAnswers,
-                    [currentQuestion.id]: currentAnswers.filter(a => a !== optionKey)
-                })
+                const updatedAnswers = currentAnswers.filter(a => a !== optionKey)
+                if (updatedAnswers.length === 0) {
+                    // Remove the key if no answers left
+                    const { [currentQuestion.id]: _, ...rest } = userAnswers
+                    setUserAnswers(rest)
+                } else {
+                    setUserAnswers({
+                        ...userAnswers,
+                        [currentQuestion.id]: updatedAnswers
+                    })
+                }
             } else {
                 setUserAnswers({
                     ...userAnswers,
@@ -155,6 +160,7 @@ const QuizBoard: React.FC<QuizBoardProps> = ({ questions, timer = 0, onBack }) =
     const currentQuestion = questions[currentQuestionIndex]
     const currentAnswers = userAnswers[currentQuestion.id] || []
     const optionKeys = ['a', 'b', 'c', 'd'] as const
+    const optionTrueFalse = ['a', 'b'] as const
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 md:p-8">
@@ -162,15 +168,15 @@ const QuizBoard: React.FC<QuizBoardProps> = ({ questions, timer = 0, onBack }) =
                 {/* Header */}
                 <div className="mb-8">
                     <div className="flex justify-between items-center mb-4">
-                        <h1 className="text-3xl md:text-4xl font-bold text-gray-800">Quiz Practice</h1>
+                        <h1 className="text-xl md:text-4xl font-bold text-gray-800">Quiz Practice</h1>
                         <div className="flex gap-4">
-                            <span className="text-lg font-semibold text-indigo-600 bg-white px-4 py-2 rounded-full shadow-md">
+                            <span className="text-sm md:text-lg font-semibold bg-white m-auto px-4 py-2 rounded-full shadow-md">
                                 Question {currentQuestionIndex + 1} of {questions.length}
                             </span>
                             {timer > 0 && (
-                                <span className={`text-lg font-bold px-4 py-2 rounded-full shadow-md ${timeRemaining <= 60 ? 'bg-red-500 text-white' : 'bg-white text-indigo-600'
+                                <span className={`text-sm md:text-lg m-auto font-bold px-4 py-2 rounded-full shadow-md bg-white ${timeRemaining <= 60 ? 'text-red-500' : 'text-green-600'
                                     }`}>
-                                    ⏱️ {formatTime(timeRemaining)}
+                                    {formatTime(timeRemaining)}
                                 </span>
                             )}
                         </div>
@@ -190,17 +196,17 @@ const QuizBoard: React.FC<QuizBoardProps> = ({ questions, timer = 0, onBack }) =
                     {/* Question */}
                     <div className="mb-8">
 
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
+                        <h2 className="text-xl md:text-3xl font-bold text-gray-800">
                             {currentQuestion.question}
                         </h2>
                         {currentQuestion.type === 'multiple' && (
-                            <p className="text-sm text-gray-500 mt-2 italic">Select all that apply</p>
+                            <p className="text-lg text-gray-500 mt-2 italic">Select all that apply</p>
                         )}
                     </div>
 
                     {/* Options */}
                     <div className="space-y-3 mb-8">
-                        {optionKeys.map((key) => (
+                        {(currentQuestion.type === 'true-false' ? optionTrueFalse : optionKeys).map((key) => (
                             <button
                                 key={key}
                                 onClick={() => handleAnswerSelect(key)}
@@ -228,7 +234,7 @@ const QuizBoard: React.FC<QuizBoardProps> = ({ questions, timer = 0, onBack }) =
                     {/* Navigation Buttons */}
                     <div className="flex gap-4 justify-between">
 
-                        <div className="flex gap-4 flex-1 ml-4">
+                        <div className="flex gap-4 flex-1">
                             <button
                                 onClick={handlePrevious}
                                 disabled={currentQuestionIndex === 0}

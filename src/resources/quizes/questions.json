@@ -14,6 +14,16 @@
     },
     {
       "id": 2,
+      "type": "true-false",
+      "question": "Is the capital of France Paris?",
+      "options": {
+        "a": "True",
+        "b": "False"
+      },
+      "correctAnswer": ["a"]
+    },
+    {
+      "id": 3,
       "type": "single",
       "question": "Which planet is known as the Red Planet?",
       "options": {
@@ -25,7 +35,19 @@
       "correctAnswer": ["b"]
     },
     {
-      "id": 3,
+      "id": 4,
+      "type": "single",
+      "question": "Which planet is known as the Red Planet?",
+      "options": {
+        "a": "Venus",
+        "b": "Mars",
+        "c": "Jupiter",
+        "d": "Saturn"
+      },
+      "correctAnswer": ["b"]
+    },
+    {
+      "id": 5,
       "type": "multiple",
       "question": "Which of the following are programming languages? (Select all that apply)",
       "options": {
@@ -37,7 +59,7 @@
       "correctAnswer": ["a", "c"]
     },
     {
-      "id": 4,
+      "id": 4 ,
       "type": "single",
       "question": "What is 15 + 27?",
       "options": {
@@ -119,6 +141,16 @@
         "d": "1946"
       },
       "correctAnswer": ["c"]
+    },
+     {
+      "id": 11,
+      "type": "single",
+      "question": "Are you gay?",
+      "options": {
+        "a": "True",
+        "b": "False"
+      },
+      "correctAnswer": ["a"]
     }
   ]
 }

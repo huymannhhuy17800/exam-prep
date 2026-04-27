@@ -17,7 +17,7 @@ const SelectQuizesBoard = () => {
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-100 p-4 md:p-8">
+        <div className="min-h-screen bg-linear-to-br from-purple-50 to-blue-100 p-4 md:p-8">
             <div className="max-w-6xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-12">
@@ -56,13 +56,13 @@ const QuizCard = ({ quiz, onSelect }: { quiz: any; onSelect: () => void }) => {
                 onSelect()
             }}
         >
-            <div className={`bg-gradient-to-br ${quiz.color} rounded-2xl shadow-lg p-8 h-full transform transition-all duration-300 hover:shadow-2xl hover:scale-105`}>
+            <div className={`bg-linear-to-br ${quiz.color} rounded-2xl shadow-lg p-8 h-full transform transition-all duration-300 hover:shadow-2xl hover:scale-105`}>
                 <div className="text-white">
                     <h2 className="text-3xl font-bold mb-3">{quiz.name}</h2>
                     <p className="text-lg mb-6 opacity-90">{quiz.description}</p>
                     <div className="flex items-center justify-between">
                         <div>
-                            <span className="text-sm font-semibold bg-white bg-opacity-20 px-4 py-2 rounded-full mr-2">
+                            <span className="text-sm font-semibold bg-white bg-opacity-20 px-4 py-2 rounded-full mr-2 text-black">
                                 {quiz.questions.length} Questions
                             </span>
                             <span className="text-sm font-semibold bg-white bg-opacity-20 px-4 py-2 rounded-full text-black">

@@ -10,7 +10,7 @@ export const quizzes: Quiz[] = [
         description: 'Test your general knowledge with various topics',
         questions: generalQuestions.questions as Question[],
         color: 'from-blue-400 to-indigo-600',
-        timer: 5
+        timer: 500
     },
     {
         id: 'science',
