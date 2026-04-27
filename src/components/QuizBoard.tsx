@@ -64,8 +64,8 @@ const QuizBoard: React.FC<QuizBoardProps> = ({ questions, timer = 0, onBack }) =
         const currentQuestion = questions[currentQuestionIndex]
         const currentAnswers = userAnswers[currentQuestion.id] || []
 
-        if (currentQuestion.type === 'single') {
-            // For single choice, toggle the answer (click again to deselect)
+        if (currentQuestion.type === 'single' || currentQuestion.type === 'true-false') {
+            // For single choice and true-false, toggle the answer (click again to deselect)
             if (currentAnswers.includes(optionKey)) {
                 // If already selected, clear it
                 const { [currentQuestion.id]: _, ...rest } = userAnswers
@@ -216,7 +216,7 @@ const QuizBoard: React.FC<QuizBoardProps> = ({ questions, timer = 0, onBack }) =
                                     }`}
                             >
                                 <div className="flex items-center">
-                                    <div className={`w-6 h-6 ${currentQuestion.type === 'single' ? 'rounded-full' : 'rounded'} border-2 mr-4 flex items-center justify-center font-bold ${currentAnswers.includes(key)
+                                    <div className={`w-6 h-6 ${(currentQuestion.type === 'single' || currentQuestion.type === 'true-false') ? 'rounded-full' : 'rounded'} border-2 mr-4 flex items-center justify-center font-bold ${currentAnswers.includes(key)
                                         ? 'bg-indigo-600 border-indigo-600 text-white'
                                         : 'border-gray-400 text-gray-400'
                                         }`}>

@@ -5,21 +5,28 @@ import { createBrowserRouter, RouterProvider } from 'react-router';
 import App from './App.tsx';
 import SelectQuizesBoard from './components/SelectQuizesBoard.tsx';
 import CreateQuizBoard from './components/CreateQuizBoard.tsx';
+import NotFound from './components/NotFound.tsx';
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <App />,
+    errorElement: <NotFound />, // Catches 404s and errors for this branch
+    children: [
+      {
+        path: "/",
+        element: <App />,
+      },
+      {
+        path: "/select-quizes",
+        element: <SelectQuizesBoard />,
+      },
+      {
+        path: "/create-quiz",
+        element: <CreateQuizBoard />
+      },
+    ],
   },
-  {
-    path: "/select-quizes",
-    element: <SelectQuizesBoard />,
-  },
-  {
-    path: "/create-quiz",
-    element: <CreateQuizBoard />
-  }
 ]);
+
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

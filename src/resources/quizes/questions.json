@@ -141,16 +141,6 @@
         "d": "1946"
       },
       "correctAnswer": ["c"]
-    },
-     {
-      "id": 11,
-      "type": "single",
-      "question": "Are you gay?",
-      "options": {
-        "a": "True",
-        "b": "False"
-      },
-      "correctAnswer": ["a"]
     }
   ]
 }

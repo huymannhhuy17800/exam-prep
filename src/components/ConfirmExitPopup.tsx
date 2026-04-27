@@ -43,7 +43,7 @@ function ConfirmExitPopup({ isOpen, onConfirm, onCancel }: ConfirmExitPopupProps
                     <div className="text-center space-y-2">
                         <h2 className="text-2xl font-bold text-gray-800">Quit The Exam?</h2>
                         <p className="text-sm text-red-500 font-semibold">
-                            ⚠️ All your answers will be lost and you'll have to start the exam again.
+                            ⚠️ All your answers will be lost !
                         </p>
                     </div>
 
